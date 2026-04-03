@@ -9,7 +9,8 @@ however if you initially set up via `npm adduser` and add your token u can still
 
 ## Features
 
-- ✅ Only 2 config options: `endpoint`, `timeout`
+- ✅ Only 1 required config option: `endpoint`
+- ✅ Optional config options: `timeout`, `signupUrl`, `headers`
 - ✅ Native `fetch()` (Node.js 18+)
 - ✅ Timeout & Error Handling
 - ✅ **JWT Support**: Web UI login works unchanged if you have added users via npm adduser
@@ -38,7 +39,9 @@ auth:
   '@practical/verdaccio-api-token':
     endpoint: https://your-api.com/verdaccio/verify  # Required 
     timeout: 5000  # Optional (ms)
-    signupUrl: your signup page  # Optional 
+    signupUrl: your signup page  # Optional
+    headers:  # Optional
+      X-Custom-Header: some-value
 
 # set your auth config as u like
 packages:
