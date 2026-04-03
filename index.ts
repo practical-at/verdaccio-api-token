@@ -4,6 +4,7 @@ interface ApiTokenAuthConfig {
     endpoint: string;
     signupUrl?: string;
     timeout?: number;
+    headers?: Record<string, string>;
 }
 
 interface VerdaccioStuff {
@@ -57,6 +58,7 @@ export = function apiTokenAuth(
     const endpoint = config.endpoint;
     const signupUrl = config.signupUrl || 'your signup page';
     const timeout = config.timeout ?? 5000;
+    const extraHeaders = config.headers ?? {};
 
     // Cache validated tokens with their user data for performance
     // Tokens are removed from cache when validation fails on subsequent requests
@@ -114,7 +116,8 @@ export = function apiTokenAuth(
                     'Content-Type': 'application/json',
                     'Cache-Control': 'no-cache, no-store, must-revalidate',
                     'Pragma': 'no-cache',
-                    'Expires': '0'
+                    'Expires': '0',
+                    ...extraHeaders
                 },
                 body: requestBody,
                 signal: controller.signal,
